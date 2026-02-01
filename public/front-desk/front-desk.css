@@ -1,0 +1,447 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* GLOBAL STYLES */
+body {
+  font-family: "Krub", sans-serif;
+  background-color: #111;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 480px; /* controls visible image height */
+  overflow: hidden; /* keeps title inside */
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(70%);
+}
+
+.hero h1 {
+  position: absolute;
+  bottom: 110px; /* distance from bottom of image */
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  z-index: 5; /* keeps it above the white panel */
+}
+
+/* ---------- WHITE PANEL ---------- */
+.race-panel {
+  position: relative;
+  z-index: 2; /* BELOW hero text but above image */
+  background: #fff;
+  border-radius: 58px 58px 0 0;
+  width: 100%;
+  max-width: 1800px;
+  margin: -80px auto 0; /* pulls up to overlap hero image */
+  padding: 40px 50px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  min-height: calc(100vh - 400px);
+}
+
+/* --- Header row above the table --- */
+.panel-header {
+  display: flex;
+  justify-content: space-between; /* pushes title left, button right */
+  align-items: center;
+  margin-bottom: 15px; /* space before the table */
+}
+
+/* Optional: adjust title style */
+.panel-header h2 {
+  font-size: 1.8rem;
+  color: #222;
+  text-transform: uppercase;
+}
+
+/* ---------- TABLE CONTAINER ---------- */
+.race-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: transparent; /* transparent so we can control header + body separately */
+  margin-bottom: 30px;
+  table-layout: fixed;
+}
+
+.race-panel .race-table {
+  width: 100%;
+  margin: 0;
+  border-radius: 0 0 40px 40px; /* smooth bottom edges */
+}
+
+/* ---------- HEADER ---------- */
+.race-table thead tr {
+  background-color: #303030; /* dark gray */
+  border-radius: 15px;
+  overflow: hidden;
+  display: table; /* 💡 fixes alignment when tbody uses display:block */
+  width: 100%;
+  table-layout: fixed; /* keeps header columns aligned with body */
+}
+
+.race-table th {
+  color: #fff;
+  padding: 14px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+}
+
+/* Rounded top corners for entire header */
+
+/* All four corners for header */
+.race-table th:first-child {
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+}
+.race-table th:last-child {
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+/* ---------- BODY ---------- */
+.race-table tbody {
+  background-color: #eaeaea; /* light gray body */
+  border-radius: 15px; /* round all corners */
+  overflow: hidden;
+  margin-top: 10px; /* small gap from header */
+  display: block; /* needed to show separate rounding */
+}
+
+.race-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed; /* keeps columns aligned with header */
+}
+
+/* Table cells */
+.race-table td {
+  padding: 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #d5d5d5;
+  vertical-align: middle; /* centers content vertically */
+  text-align: left;
+}
+
+.race-table td.actions-cell {
+  display: flex;
+  justify-content: flex-end; /* ✅ align to right under header */
+  align-items: center; /* ✅ vertical centering */
+  gap: 10px;
+  padding: 10px 12px;
+}
+.race-table td.actions-cell .btn {
+  flex: 0 0 110px;
+  height: 40px; /* ✅ consistent height with header row */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Red DELETE for session row */
+.btn.session-delete {
+  background-color: #9e0000;
+  color: #fff;
+}
+.btn.session-delete:hover {
+  background-color: #b00020;
+}
+
+/* Optional alternating rows */
+.race-table tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+.actions {
+  margin-top: 30px; /* ✅ spacing between table and REFRESH button */
+}
+
+/* Round all four corners for the body */
+.race-table tbody tr:first-child td:first-child {
+  border-top-left-radius: 15px;
+}
+.race-table tbody tr:first-child td:last-child {
+  border-top-right-radius: 15px;
+}
+.race-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 15px;
+}
+.race-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 15px;
+}
+
+/* Optional hover effect */
+.race-table tbody tr:hover {
+  background-color: #f5f5f5;
+  transition: background 0.2s ease-in-out;
+}
+
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.race-table td .btn {
+  margin-right: 6px;
+}
+
+.race-table tbody tr {
+  background-color: #eaeaea;
+}
+
+/* Button variants */
+.btn.view {
+  background-color: #002d9e;
+  color: white;
+  margin-right: 6px;
+}
+
+.btn.primary {
+  background-color: #002d9e;
+  color: white;
+  padding: 12px 24px;
+  font-weight: 600;
+}
+
+/* ---------- MODAL OVERLAY ---------- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+/* ---------- MODAL BOX ---------- */
+.modal-content {
+  background: #fff;
+  border-radius: 28px;
+  padding: 30px 40px;
+  width: 700px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Close button for modal */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #9e0000;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.close-btn:hover {
+  transform: scale(1.1);
+  background-color: #b00020;
+}
+
+.modal-content h3 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 20px;
+}
+
+/* ---------- ADD DRIVER BAR ---------- */
+.driver-add-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+#driverNameInput {
+  flex: 1;
+  padding: 12px 14px;
+  border: 2px solid #0033a0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: "Krub", sans-serif;
+}
+#carSelect {
+  width: 140px;
+  padding: 12px 10px;
+  border: 2px solid #0033a0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: "Krub", sans-serif;
+  background: #fff;
+}
+
+/* ---------- TABLE ---------- */
+.drivers-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.drivers-table thead tr {
+  background: #303030;
+}
+
+.drivers-table th {
+  color: #fff;
+  text-align: left;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.drivers-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.95rem;
+  color: #111;
+  background-color: #f3f3f3;
+  vertical-align: middle;
+}
+
+/* ---------- ACTION BUTTONS ---------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn.primary {
+  background-color: #0033a0;
+  color: white;
+}
+
+.btn.delete {
+  background-color: #b00020;
+  color: white;
+}
+
+.btn.edit {
+  background-color: #0033a0;
+  color: white;
+  margin-right: 6px;
+}
+
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #0033a0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.15);
+  background-color: rgba(0, 51, 160, 0.1);
+  color: #001f6b;
+}
+
+
+.icon-btn.delete {
+  color: #b00020;
+}
+.icon-btn.delete:hover {
+  background-color: rgba(176, 0, 32, 0.1);
+  color: #7a0015;
+}
+
+
+.modal.edit-mode .modal-content {
+  border: 3px solid #0033a0;
+  box-shadow: 0 0 15px rgba(0, 51, 160, 0.3);
+}
+
+
+.modal.edit-mode #modalTitle::after {
+ 
+  font-size: 0.9rem;
+  color: #0033a0;
+  font-weight: 500;
+}
+
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+
+.race-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #002d9e;
+  color: #fff;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  z-index: 9999;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+body.race-locked .race-banner {
+  background: #007e33; 
+}

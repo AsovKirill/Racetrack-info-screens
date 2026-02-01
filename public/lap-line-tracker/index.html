@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lap-line Tracker</title>
+
+ 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/krub-2" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="/lap-line-tracker/lap-line-tracker.css" />
+
+  
+  <link rel="stylesheet" href="/auth/auth.css" />
+  <style>
+    
+    #offline{
+      position: fixed; right: 12px; bottom: 12px;
+      background:#b00020; color:#fff; font-weight:700;
+      padding:8px 10px; border-radius:10px; display:none;
+      box-shadow: 0 6px 18px rgba(0,0,0,.3);
+      font-size:12px; letter-spacing:.3px;
+    }
+  </style>
+</head>
+
+<body data-state="idle">
+  <main class="layout">
+    <section class="panel">
+      <h1 class="title">Observer Controls</h1>
+      <div class="sub">Session: <span id="session-name">No active Sessions</span></div>
+      <div id="note" class="note"></div>
+
+    
+      <div class="pad standby" id="pad-standby" role="status" aria-live="polite">
+        Race hasn’t been started. Please standby.
+      </div>
+
+     
+      <div class="pad grid" id="pad-grid" role="region" aria-label="Tap pad for cars">
+        <div class="grid-inner" id="grid"></div>
+      </div>
+
+      
+    </section>
+
+    <aside class="timer">
+      <div class="t-wrap">
+        <div class="t-label">Time Remaining</div>
+        <div class="t-value" id="timer">10:00</div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="offline">OFFLINE</div>
+
+  
+  <div id="auth-root"></div>
+
+  
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/auth/auth.js"></script>
+
+  
+  <script type="module">
+    initAuth({
+      role: 'observer',
+      mount: document.getElementById('auth-root'),
+      hero: '/front-desk/assets/hero-car.png',
+      async onReady(socket) {
+        const mod = await import('/lap-line-tracker/lap-line-tracker.js');
+        const start = mod.startLapTracker || mod.start || mod.default;
+        if (typeof start === 'function') start(socket);
+      },
+      onError(msg){ console.warn('[auth]', msg); }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+

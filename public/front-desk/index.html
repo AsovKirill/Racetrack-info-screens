@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Front Desk</title>
+
+   
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="front-desk.css" />
+    <link href="https://fonts.cdnfonts.com/css/krub-2" rel="stylesheet" />
+    <style>
+      @import url("https://fonts.cdnfonts.com/css/krub-2");
+    </style>
+
+  
+    <link rel="stylesheet" href="/auth/auth.css" />
+  </head>
+
+  <body>
+   
+    <header class="hero">
+      <img src="assets/hero-car.png" alt="Race car" class="hero-bg" />
+      <h1>Front Desk</h1>
+    </header>
+
+   
+    <main class="race-panel">
+      <section class="sessions">
+        <div class="panel-header">
+          <h2>RACE PANEL</h2>
+          <button class="btn primary">+ NEW RACE</button>
+        </div>
+        <table class="race-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Name</th>
+              <th>Added on</th>
+              <th>Drivers</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+     
+      <div class="actions">
+        <button id="refreshBtn" class="btn primary">REFRESH</button>
+      </div>
+    </main>
+
+    
+    <div id="driverModal" class="modal hidden">
+      <div class="modal-content">
+        <button id="closeDetailsBtn" class="btn close-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 id="modalTitle">RACE DRIVERS</h3>
+
+        
+        <div class="driver-add-row">
+          <input type="text" id="driverNameInput" placeholder="Driver name" />
+
+          <select id="carSelect" aria-label="Select car">
+            <option value="">Select car (optional)</option>
+            <option value="1">Car 1</option>
+            <option value="2">Car 2</option>
+            <option value="3">Car 3</option>
+            <option value="4">Car 4</option>
+            <option value="5">Car 5</option>
+            <option value="6">Car 6</option>
+            <option value="7">Car 7</option>
+            <option value="8">Car 8</option>
+          </select>
+
+          <button id="addDriverBtn" class="btn primary">+Add Driver</button>
+        </div>
+
+       
+        <table class="drivers-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Driver</th>
+              <th>Car</th>
+              <th id="actionsHeader">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="driversList"></tbody>
+        </table>
+
+        <div class="modal-actions">
+          <button id="saveDriversBtn" class="btn primary">Save</button>
+          <button id="closeModalBtn" class="btn delete">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="auth-root"></div>
+
+   
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/auth/auth.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+
+    
+    <script type="module">
+      // Initialize the auth overlay for the receptionist role.
+      initAuth({
+        role: "receptionist", // this page is Front Desk
+        mount: document.getElementById("auth-root"),
+        hero: "/front-desk/assets/hero-car.png", // optional image; remove if not needed
+
+        // Called only after a correct key is entered and verified.
+        async onReady(socket) {
+          
+          const mod = await import("./front-desk.js");
+
+          
+          
+          const start = mod?.startFrontDesk || mod?.start || mod?.default;
+          if (typeof start === "function") {
+            start(socket);
+          } else if (typeof window.startFrontDesk === "function") {
+            // Fallback: if they attached a global starter
+            window.startFrontDesk(socket);
+          }
+        },
+
+        onError(msg) {
+          console.warn("Auth error:", msg);
+        },
+      });
+    </script>
+  </body>
+</html>

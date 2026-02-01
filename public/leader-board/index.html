@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leader Board</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="leader-board.css?v=3" />
+    <link href="https://fonts.cdnfonts.com/css/krub-2" rel="stylesheet" />
+    <style>
+      @import url("https://fonts.cdnfonts.com/css/krub-2");
+    </style>
+  </head>
+
+  <body>
+   
+    <header class="hero">
+      <img
+        src="assets/leader-board-header.png"
+        alt="Racing charset"
+        class="hero-bg"
+      />
+      <h1>Leader Board</h1>
+    </header>
+
+    
+    <main class="race-panel">
+      
+      <section class="sessions">
+       
+
+        
+        <section class="race-status">
+          <div class="race-name">RACE: <span id="raceName">—</span></div>
+          <div class="timer">
+            TIME REMAINING: <span id="countdown">00:00</span>
+          </div>
+          <div class="mode">
+            RACE MODE:
+            <span id="raceMode" class="mode-indicator danger"></span>
+          </div>
+        </section>
+
+        
+        <div id="previousRaceLabel" class="previous-race-label hidden">
+          Race results
+        </div>
+
+        <table class="race-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Car No</th>
+              <th>Driver Name</th>
+              <th>Current Lap</th>
+              <th>Lap Time</th>
+              <th>Fastest Lap</th>
+            </tr>
+          </thead>
+          <tbody id="leaderRows"></tbody>
+        </table>
+      </section>
+      <div class="fs-spacer" aria-hidden="true"></div>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="leader-board.js"></script>
+    <button id="fsBtn" class="btn primary">
+      <i class="fa-solid fa-expand"></i> FULLSCREEN
+    </button>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+/* Fullscreen canvas */
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: #111; /* fallback while waiting for server */
+}
+
+/* Modes */
+.flag--safe {
+  background: #009245;
+} /* Green */
+.flag--hazard {
+  background: #ffd400;
+} /* Yellow */
+.flag--danger {
+  background: #c1121f;
+} /* Red   */
+/*.flag--finish {
+  background: linear-gradient(45deg, #000 25%, transparent 25%) -2.5rem 0,
+    linear-gradient(-45deg, #000 25%, transparent 25%) 0 -2.5rem,
+    linear-gradient(45deg, transparent 75%, #000 75%),
+    linear-gradient(-45deg, transparent 75%, #000 75%);
+  background-size: 5rem 5rem;
+  background-color: #fff;
+}*/
+.flag--finish {
+  background: url("../assets/finish-flag.png") repeat;
+  background-size: 450px 450px; /* adjust for square size */
+  background-color: #fff;
+}
+
+/* fullscreen button – same placement as leader-board / next-race */
+.rf-fs-btn {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px 6px 0 0;
+  padding: 6px 22px 5px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 2000;
+  opacity: 0.9;
+}
+.rf-fs-btn:hover {
+  opacity: 1;
+}

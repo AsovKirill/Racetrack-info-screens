@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Safety Official Controls</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/krub-2" rel="stylesheet">
+
+  <link rel="stylesheet" href="/race-control/raceControl.css" />
+  <link rel="stylesheet" href="/auth/auth.css" />
+</head>
+<body data-state="idle">
+  <main class="layout">
+    <section class="panel">
+      <h1 class="title">SAFETY OFFICIAL CONTROLS</h1>
+
+      <div class="status-card card-empty" role="status" aria-live="polite">
+        <h2 class="status-title">Upcoming Sessions</h2>
+        <p class="status-muted">Tap START to begin the first session in the queue.</p>
+        <div class="lb-head" style="margin-top:8px;">
+          <span class="lb-session">Queue</span>
+        </div>
+        <ul class="lb" id="upcoming-list"></ul>
+      </div>
+
+      <div class="status-card card-live" role="region" aria-label="Current session">
+        <div class="lb-head">
+          <span class="lb-session" id="lb-session">Session</span>
+        </div>
+        <ul class="lb" id="lb-list"></ul>
+        <p class="lb-note">
+          Scores are delayed by 3–5 sec. You can still expect them when the race is stopped.
+        </p>
+      </div>
+
+      <div class="mode-controls" aria-label="Flag controls">
+        <button class="mode-btn mode-safe"   type="button" data-mode="Safe">SAFE</button>
+        <button class="mode-btn mode-hazard" type="button" data-mode="Hazard">HAZARD</button>
+        <button class="mode-btn mode-danger" type="button" data-mode="Danger">DANGER</button>
+        <button class="mode-btn mode-finish" type="button" data-mode="Finish">FINISH</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-start" type="button" id="start-btn">START</button>
+        <button class="btn btn-stop"  type="button" id="stop-btn">STOP</button>
+      </div>
+    </section>
+
+    <section class="photo" aria-label="Track Overview"></section>
+  </main>
+
+ 
+  <div id="auth-root"></div>
+
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/auth/auth.js"></script>
+
+  <script type="module">
+    initAuth({
+      role: 'safety',
+      mount: document.getElementById('auth-root'),
+      hero: '/race-control/SafetyImg.png',
+      async onReady(socket) {
+        const mod = await import('/race-control/raceControl.js');
+        const start = mod?.startSafety || mod?.default;
+        if (typeof start === 'function') start(socket);
+      },
+      onError(msg) {
+        console.warn('Auth error:', msg);
+      }
+    });
+  </script>
+</body>
+</html>
+

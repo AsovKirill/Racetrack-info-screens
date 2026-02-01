@@ -1,0 +1,241 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* GLOBAL */
+body {
+  font-family: "Krub", sans-serif;
+  background-color: #111;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* HERO (top image) */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background-image: url("assets/hero-car.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* WHITE PANEL */
+.race-panel {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border-radius: 58px 58px 0 0;
+  width: 100%;
+  max-width: 1800px;
+  margin: -80px auto 0;
+  padding: 40px 50px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  min-height: calc(100vh - 400px);
+}
+
+/* paddock banner */
+.paddock-alert {
+  background: #ffc107;
+  color: #222;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-weight: 600;
+  margin-left: 60px;
+}
+
+/* HEADER ABOVE TABLE */
+.panel-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.panel-header h2 {
+  font-size: 1.8rem;
+  color: #222;
+  text-transform: uppercase;
+}
+
+/* TABLE */
+.race-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: transparent;
+  margin-bottom: 30px;
+  table-layout: fixed;
+}
+/* THEAD */
+.race-table thead tr {
+  background-color: #303030;
+  border-radius: 15px;
+  overflow: hidden;
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+.race-table th {
+  color: #fff;
+  padding: 14px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+}
+.race-table th:first-child {
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+}
+.race-table th:last-child {
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+/* TBODY */
+.race-table tbody {
+  background-color: #eaeaea;
+  border-radius: 15px;
+  margin-top: 10px;
+  display: block;
+  overflow: hidden;
+}
+.race-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+}
+.race-table td {
+  padding: 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #d5d5d5;
+  vertical-align: middle;
+  text-align: left;
+}
+.race-table tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+/* Empty card */
+.card--empty {
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 20px 18px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* small view button inside cell */
+.nr-view-btn {
+  background: #0033a0;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 3px 12px 4px;
+  font-size: 0.65rem;
+  margin-left: 6px;
+  cursor: pointer;
+}
+.nr-view-btn:hover {
+  opacity: 0.9;
+}
+
+/* ---------- MODAL (read-only) ---------- */
+.nr-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.nr-modal.hidden {
+  display: none;
+}
+.nr-modal-content {
+  background: #fff;
+  border-radius: 28px;
+  width: 580px;
+  max-width: calc(100% - 40px);
+  padding: 28px 34px 26px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+.nr-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 999px;
+  background: #9e0000;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.nr-close-btn:hover {
+  background: #b00020;
+}
+.nr-modal-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+/* table inside modal */
+.nr-drivers-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.nr-drivers-table thead tr {
+  background: #303030;
+}
+.nr-drivers-table th {
+  color: #fff;
+  text-align: left;
+  padding: 10px 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.nr-drivers-table td {
+  background: #f5f5f5;
+  padding: 10px 10px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #ddd;
+}
+.nr-drivers-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* FULLSCREEN BUTTON */
+#fsBtn {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px 6px 0 0;
+  padding: 6px 22px 5px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 2100;
+  opacity: 0.9;
+}
+#fsBtn:hover {
+  opacity: 1;
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1"
+    />
+
+    <title>Racetrack Management System</title>
+
+   
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link href="https://fonts.cdnfonts.com/css/krub-2" rel="stylesheet" />
+    <style>
+      @import url("https://fonts.cdnfonts.com/css/krub-2");
+    </style>
+
+    <link rel="stylesheet" href="main.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <h1 class="title">RACETRACK MANAGEMENT SYSTEM</h1>
+
+      
+      <section class="panel">
+        <h2>Employee Interfaces</h2>
+        <div class="roles">
+          <a href="/front-desk" class="role-card">
+            <i class="fa-solid fa-user-gear"></i>
+            <p>Front Desk<br /><span>Receptionist</span></p>
+          </a>
+
+          <a href="/race-control" class="role-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <p>Race Control<br /><span>Safety Official</span></p>
+          </a>
+
+          <a href="/lap-line-tracker" class="role-card">
+            <i class="fa-solid fa-clock"></i>
+            <p>Lap-line Tracker<br /><span>Lap-line Observer</span></p>
+          </a>
+        </div>
+      </section>
+
+     
+      <section class="panel">
+        <h2>Public Displays</h2>
+        <div class="roles">
+          <a href="/leader-board" class="role-card">
+            <i class="fa-solid fa-ranking-star"></i>
+            <p>Leader Board<br /><span>Guest Display</span></p>
+          </a>
+
+          <a href="/next-race" class="role-card">
+            <i class="fa-solid fa-flag-checkered"></i>
+            <p>Next Race<br /><span>Driver Screen</span></p>
+          </a>
+
+          <a href="/race-countdown" class="role-card">
+            <i class="fa-solid fa-hourglass-half"></i>
+            <p>Race Countdown<br /><span>Driver Screen</span></p>
+          </a>
+
+          <a href="/race-flags" class="role-card">
+            <i class="fa-solid fa-flag"></i>
+            <p>Race Flags<br /><span>Driver Screen</span></p>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      document.querySelectorAll(".role-card").forEach((link) => {
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer"); // security best practice
+      });
+    </script>
+  </body>
+</html>

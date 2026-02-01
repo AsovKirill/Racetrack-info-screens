@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Next Race</title>
+
+  
+    <link href="https://fonts.cdnfonts.com/css/krub-2" rel="stylesheet" />
+    <style>
+      @import url("https://fonts.cdnfonts.com/css/krub-2");
+    </style>
+
+    
+    <link rel="stylesheet" href="next-race.css" />
+  </head>
+
+  <body>
+    <header class="hero"></header>
+
+    <main class="race-panel">
+      <section class="sessions">
+        <div class="panel-header">
+          <h2>NEXT RACE SESSIONS</h2>
+          
+          <div id="paddock-alert" class="paddock-alert" hidden>
+            Session ended. Drivers, proceed to the paddock.
+          </div>
+        </div>
+
+       
+        <div data-role="empty" class="card card--empty" hidden>
+          <p>No upcoming session queued.</p>
+        </div>
+
+       
+        <table class="race-table" data-role="table">
+          <thead>
+            <tr>
+              <th style="width: 20%">No</th>
+              <th style="width: 20%">Session Name</th>
+              <th style="width: 20%">Added On</th>
+              <th style="width: 20%">Drivers</th>
+              <th style="width: 20%">Status</th>
+            </tr>
+          </thead>
+          <tbody data-field="tbody"></tbody>
+        </table>
+      </section>
+    </main>
+
+   
+    <div id="driversModal" class="nr-modal hidden">
+      <div class="nr-modal-content">
+        <button id="driversModalClose" class="nr-close-btn">×</button>
+        <h3 id="driversModalTitle">Drivers</h3>
+        <table class="nr-drivers-table">
+          <thead>
+            <tr>
+              <th style="width: 15%">No</th>
+              <th style="width: 55%">Driver</th>
+              <th style="width: 30%">Car</th>
+            </tr>
+          </thead>
+          <tbody id="driversModalBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+   
+    <button id="fsBtn" class="fs-btn">FULLSCREEN</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const emptyEl = document.querySelector('[data-role="empty"]');
+      const tableEl = document.querySelector('[data-role="table"]');
+      const tbodyEl = document.querySelector('[data-field="tbody"]');
+
+      // modal nodes
+      const modalEl = document.getElementById("driversModal");
+      const modalCloseEl = document.getElementById("driversModalClose");
+      const modalTitleEl = document.getElementById("driversModalTitle");
+      const modalBodyEl = document.getElementById("driversModalBody");
+
+      let showPaddock = false; // only becomes true when race:end is received
+
+      // keep latest sessions so view can open them
+      let latestSessions = [];
+
+      let currentMode = "Danger"; 
+
+      const alertEl = document.getElementById("paddock-alert"); // keep a single definition
+
+      /*function updatePaddockAlert() {
+        const hasQueue =
+          Array.isArray(latestSessions) && latestSessions.length > 0;
+        // Show only when the last race ended (Danger) AND we have a session to bring to paddock
+        alertEl.hidden = !(currentMode === "Danger" && hasQueue);
+      }*/
+
+      function updatePaddockAlert() {
+        const hasQueue =
+          Array.isArray(latestSessions) && latestSessions.length >= 0;
+
+        // show only when Safety pressed END (showPaddock = true)
+        alertEl.hidden = !(showPaddock && currentMode === "Danger" && hasQueue);
+      }
+
+      const socket = io();
+
+      socket.on("connect", () => {
+        console.log("[next-race] connected:", socket.id);
+        // ask the server to treat us as a read-only guest
+        socket.emit("auth:request", { role: "guest", key: null });
+      });
+
+      socket.on("auth:ok", ({ role }) => {
+        console.log("[next-race] auth ok as", role);
+      });
+
+      window.socket = socket;
+
+      function driversCount(drivers) {
+        return Array.isArray(drivers) ? drivers.length : 0;
+      }
+
+      function fmtAddedOn(val) {
+        if (val == null || val === "") return "—";
+        let t = typeof val === "number" ? val : Date.parse(val);
+        if (Number.isNaN(t)) {
+          const m = String(val).match(
+            /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/
+          );
+          if (m) {
+            const [, d, mo, y, h = "0", mi = "0", se = "0"] = m;
+            const dt = new Date(+y, +mo - 1, +d, +h, +mi, +se);
+            if (!Number.isNaN(dt.getTime())) t = dt.getTime();
+          }
+        }
+        if (Number.isNaN(t)) return String(val);
+        return new Date(t).toLocaleString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      function fmtStatus(s) {
+        return s ? String(s) : "—";
+      }
+
+      // open modal and render drivers
+      function openDriversModal(session) {
+        modalTitleEl.textContent = session.name || "Session";
+        const list = Array.isArray(session.drivers) ? session.drivers : [];
+        if (!list.length) {
+          modalBodyEl.innerHTML = `<tr><td colspan="3" style="text-align:center;">No drivers added.</td></tr>`;
+        } else {
+          modalBodyEl.innerHTML = list
+            .map((d, i) => {
+              return `<tr>
+                <td>${i + 1}</td>
+                <td>${d.name || ""}</td>
+                <td>${d.car ? "Car " + d.car : "—"}</td>
+              </tr>`;
+            })
+            .join("");
+        }
+        modalEl.classList.remove("hidden");
+      }
+
+      function closeDriversModal() {
+        modalEl.classList.add("hidden");
+      }
+
+      modalCloseEl.addEventListener("click", closeDriversModal);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeDriversModal();
+      });
+
+      function render(list) {
+        latestSessions = Array.isArray(list) ? list : [];
+
+        const hasRows = latestSessions.length > 0;
+        emptyEl.hidden = hasRows;
+        tableEl.hidden = !hasRows;
+
+        if (!hasRows) {
+          tbodyEl.innerHTML = "";
+          return;
+        }
+
+        tbodyEl.innerHTML = latestSessions
+          .map((s, idx) => {
+            const n = idx + 1;
+            return `
+              <tr>
+                <td>${n}</td>
+                <td>${s?.name ?? ""}</td>
+                <td>${fmtAddedOn(s?.addedOn)}</td>
+                <td>
+                  ${driversCount(s?.drivers)}
+                  <button class="nr-view-btn" data-id="${
+                    s?.id || ""
+                  }">view</button>
+                </td>
+                <td>${fmtStatus(s?.status)}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        // attach click handlers for new buttons
+        tbodyEl.querySelectorAll(".nr-view-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const sess = latestSessions.find(
+              (s) => String(s.id) === String(id)
+            );
+            if (sess) openDriversModal(sess);
+          });
+        });
+      }
+
+      socket.on("state:update", ({ sessions, mode }) => {
+        currentMode = mode || currentMode;
+        render(Array.isArray(sessions) ? sessions : []);
+        updatePaddockAlert();
+      });
+
+      // sessions list updates
+      socket.on("sessions:update", (payload) => {
+        render(payload?.sessions || []);
+        updatePaddockAlert();
+      });
+
+      // initial snapshot
+      socket.on("connect", () => {
+        socket.timeout(1500).emit("sessions:get", (err, res) => {
+          if (err) return;
+          render(res?.sessions || []);
+          updatePaddockAlert();
+        });
+      });
+
+      socket.on("race:mode", ({ mode }) => {
+        currentMode = mode;
+        updatePaddockAlert();
+      });
+
+      /*socket.on("race:start", () => {
+        currentMode = "Safe";
+        updatePaddockAlert();
+      });*/
+      socket.on("race:start", () => {
+        currentMode = "Safe";
+        showPaddock = false; // hide paddock message when race begins
+        updatePaddockAlert();
+      });
+
+      /* socket.on("race:end", () => {
+        currentMode = "Danger";
+        updatePaddockAlert();
+      });*/
+      socket.on("race:end", () => {
+        currentMode = "Danger";
+        showPaddock = true; // ✅ flag that the message should now appear
+        updatePaddockAlert();
+      });
+
+      // fullscreen toggle (same behavior)
+      const fsBtn = document.getElementById("fsBtn");
+      if (fsBtn) {
+        fsBtn.addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+            fsBtn.textContent = "EXIT FULLSCREEN";
+          } else {
+            document.exitFullscreen();
+            fsBtn.textContent = "FULLSCREEN";
+          }
+        });
+        document.addEventListener("fullscreenchange", () => {
+          if (!document.fullscreenElement) {
+            fsBtn.textContent = "FULLSCREEN";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "racetrack",
+  "version": "1.0.0",
+  "description": "Real-time racetrack info screens MVP",
+  "main": "server.js",
+  "repository": {
+    "type": "git",
+    "url": "https://gitea.kood.tech/anastasiiaemelianova/racetrack.git"
+  },
+  "author": "Kood Sisu Batch 2: Anya, Kirill, Nastya",
+  "license": "ISC",
+  "keywords": [],
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development nodemon server.js",
+    "start": "cross-env NODE_ENV=production node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev-tunnel": "npm run dev & npx ngrok http 3000"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "nodemon": "^3.1.10"
+  }
+}

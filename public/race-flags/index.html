@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Race Flags</title>
+  <link rel="stylesheet" href="/race-flags/styles.css" />
+</head>
+<body class="flag flag--danger"><!-- default until server replies -->
+
+  <!-- fullscreen button (same place/style as leader-board) -->
+  <button id="fsBtn" class="rf-fs-btn">FULLSCREEN</button>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    // Expose for console testing
+    window.socket = io();
+
+    // Normalize to one of: safe | hazard | danger | finish
+    function normMode(m) {
+      if (!m) return null;
+      const s = String(m).trim().toLowerCase();
+      if (s.startsWith('fin'))   return 'finish';
+      if (s.startsWith('haz'))   return 'hazard';
+      if (s.startsWith('dan') || s.startsWith('red')) return 'danger';
+      if (s.startsWith('saf') || s.startsWith('green')) return 'safe';
+      return null;
+    }
+
+    function setFlag(mode) {
+      const m = normMode(mode);
+      if (!m) return;
+      document.body.className = 'flag flag--' + m;
+    }
+
+    // Live updates
+    socket.on('race:mode', (payload) => {
+      const mode = (payload && typeof payload === 'object') ? payload.mode : payload;
+      setFlag(mode);
+    });
+
+   
+    socket.on('state:update', (state) => {
+      if (state && state.mode) setFlag(state.mode);
+    });
+
+    // Snapshot on connect
+    socket.on('connect', () => {
+      socket.timeout(1500).emit('mode:get', (err, res) => {
+        if (!err && res && res.mode) setFlag(res.mode);
+      });
+
+      // Dev-only preview via query: ?mode=safe|hazard|danger|finish
+      const p = new URLSearchParams(location.search);
+      const q = normMode(p.get('mode'));
+      if (q) setFlag(q);
+    });
+
+    // Optional dev keys: g/y/r/f to preview without server
+    document.addEventListener('keydown', (e) => {
+      const map = { g:'safe', y:'hazard', r:'danger', f:'finish' };
+      if (map[e.key]) setFlag(map[e.key]);
+    });
+
+    // fullscreen toggle 
+    const fsBtn = document.getElementById('fsBtn');
+    if (fsBtn) {
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch((err) => {
+            console.warn('fullscreen failed', err);
+          });
+          fsBtn.textContent = 'EXIT FULLSCREEN';
+        } else {
+          document.exitFullscreen();
+          fsBtn.textContent = 'FULLSCREEN';
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement) {
+          fsBtn.textContent = 'FULLSCREEN';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Race Countdown</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Krub:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/race-countdown/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <h2 class="label">Time Remaining</h2>
+
+    <div class="row">
+      <div class="clock-badge" aria-hidden="true">
+        <img src="/race-countdown/assets/Subtract.png" alt="" class="clock-img" />
+      </div>
+
+      <div id="timeText" class="time">10:00</div>
+    </div>
+  </main>
+
+ 
+  <button id="fsBtn" class="rc-fs-btn">FULLSCREEN</button>
+
+ 
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/race-countdown/race-countdown.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+
+<div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-label="Authentication Required">
+    <div class="auth-card">
+      <div class="auth-hero">
+      
+        <img alt="" />
+      </div>
+  
+      <div class="auth-form">
+        <h1 class="auth-title">
+          <span aria-hidden="true">🔒</span>
+          <span>Authentication Required</span>
+        </h1>
+        <div class="auth-sub">Enter the access key for this interface.</div>
+  
+        <div class="auth-error" id="auth-error"></div>
+  
+        <label class="auth-label" for="auth-key">Access key</label>
+        <input id="auth-key" class="auth-input" type="password" placeholder="•••" autocomplete="off" />
+  
+        <button id="auth-submit" class="auth-btn" type="button">SUBMIT</button>
+  
+        <div class="auth-footer">
+          WebSocket protected. Your key is verified server-side and never logged.
+        </div>
+      </div>
+    </div>
+  </div>
+  
